@@ -1,4 +1,5 @@
 import json
+import random
 
 # Открываем файл data.json для чтения ("r" = read)
 # with автоматически закроет файл после завершения блока
@@ -9,10 +10,11 @@ with open("data.json", "r") as file:
 
 def add_expense():
     name = input("Введите название: ")
-    amount = input("Введите сумму: ")
+    amount = int(input("Введите сумму: "))
     category = input("Введите категорию: ")
 
     expense = {
+        "id": random.randint(50, 750),
         "name": name,
         "amount": amount,
         "category": category
@@ -24,10 +26,20 @@ def show_expenses():
 
 
 def delete_expense():
-    print("заглушка")
+    user_id = int(input("Введите id: "))
+    for expence in data:
+        if expence["id"] == user_id:
+            data.remove(expence)
+
+
 
 def show_statistics():
-    print("заглушка")
+    total = 0
+    for expence in data:
+        print(expence["name"], expence["amount"])
+        total += expence["amount"]
+    print(f"Итог : {total}")
+
 
 
 while True:
@@ -38,7 +50,7 @@ while True:
             1. Добавить расход
             2. Показать расходы
             3. Удалить расход
-            4. Показать статистику
+            4. Подсчет расходов
             5. Выход
             
                """)
